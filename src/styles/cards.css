@@ -1,0 +1,172 @@
+/* CONTENEDOR DE LAS CARTAS */
+.cards-container {
+  display: grid;
+
+  /* 5 cartas por fila */
+  grid-template-columns: repeat(5, 210px);
+
+  /* centra toda la grilla */
+  justify-content: center;
+
+  /* misma separación horizontal y vertical */
+  gap: 30px;
+
+  padding: 30px;
+}
+
+/* TARJETA */
+.card {
+  position: relative;
+  overflow: hidden;
+
+  width: 210px;
+  padding: 0.8rem;
+
+  background: #1f2937;
+  border-radius: 20px;
+
+  text-align: center;
+  color: white;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+
+  box-shadow:
+    0 0 10px rgba(255, 255, 255, 0.2),
+    0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* EFECTO HOVER */
+.card:hover {
+  transform:
+    perspective(1000px)
+    rotateX(4deg)
+    rotateY(-4deg)
+    scale(1.05);
+
+  box-shadow:
+    0 0 15px rgba(255, 255, 255, 0.5),
+    0 0 35px rgba(255, 255, 255, 0.3),
+    0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* IMAGEN */
+.card img {
+  width: 100%;
+  border-radius: 15px;
+  display: block;
+}
+
+/* TEXTO */
+.card h3 {
+  margin-top: 0.8rem;
+  font-size: 1rem;
+}
+
+.card p {
+  font-size: 0.85rem;
+  color: #d1d5db;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 0.8rem;
+
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+
+  transition: color 0.3s ease;
+}
+
+.card a:hover {
+  color: #f3f4f6;
+}
+
+/* BRILLO ANIMADO */
+.shine {
+  position: absolute;
+
+  top: -150%;
+  left: -150%;
+
+  width: 300%;
+  height: 300%;
+
+  background: linear-gradient(
+    120deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 65%
+  );
+
+  transform: rotate(25deg);
+  transition: all 0.7s ease;
+
+  pointer-events: none;
+}
+
+.card:hover .shine {
+  top: 100%;
+  left: 100%;
+}
+
+/* BORDE BLANCO BRILLANTE */
+.card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: 20px;
+  padding: 2px;
+
+  background: linear-gradient(
+    45deg,
+    #ffffff,
+    #d9d9d9,
+    #ffffff
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  .cards-container {
+    grid-template-columns: repeat(4, 210px);
+  }
+}
+
+@media (max-width: 950px) {
+  .cards-container {
+    grid-template-columns: repeat(3, 210px);
+  }
+}
+
+@media (max-width: 700px) {
+  .cards-container {
+    grid-template-columns: repeat(2, 210px);
+  }
+}
+
+@media (max-width: 500px) {
+  .cards-container {
+    grid-template-columns: repeat(1, 210px);
+  }
+}
